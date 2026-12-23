@@ -23,7 +23,7 @@ If nothing is connected, this screen is replaced by the first-run wizard.
 
 ## Settings
 
-**Settings** is where connections live. The list is on the left. **General Settings** sit on the right: logging, how long logs are kept, email simulation, and the plain-text alternative.
+**Settings** is where connections live. The list is on the left. **General Settings** sit on the right: logging, how long logs are kept, the automatic retry, email simulation, and the plain-text alternative.
 
 Default and Fallback are not dropdowns on that card any more. You set them from the connection row itself. See [FluentSMTP Settings](/fluent-smtp-settings/).
 
@@ -38,6 +38,8 @@ Click **Send Test Email** in the top bar.
 - **HTML**: on sends an HTML test, off sends plain text.
 
 If the plugin reports success, WordPress handed the message to the provider. That is not the same as "it landed in the inbox." Open the mailbox. If it is not in Inbox, check Spam. If it never arrives, open [Email Logs](/fluentsmtp-email-logs-feature/) and read the provider response.
+
+If the test went out from another address than the one you picked, the screen says which address and connection it used. Another plugin or your theme then changes the From address, and your other emails may take the same route.
 
 ## Email Logs and Alerts
 

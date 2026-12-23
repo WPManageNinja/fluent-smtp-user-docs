@@ -74,7 +74,7 @@ When the secret expires, mail stops until you create a new secret, paste it, and
 2. **Application Client ID**: the client ID.
 3. **Application Client Secret**: the secret **Value**.
 4. **Directory (tenant) ID (Optional)**: leave empty (placeholder `common`) unless the Entra app is single-tenant. For a single-tenant app, paste the Directory (tenant) ID from Overview, or a verified domain such as `contoso.onmicrosoft.com`. Use `organizations` if work/school accounts only, or `consumers` if the registration only allows personal Microsoft accounts. Changing tenant after a successful auth means you must authenticate again.
-5. Click **Authenticate with Office365**. Sign in with the mailbox you want to use. Check the app name and requested permissions, then click **Accept**. The prompt requests permission to send mail and maintain access between sessions.
+5. Click **Authenticate with Office365**. Microsoft shows a list of accounts. Pick the mailbox you want to send from, also when you are already signed in with another one. Check the app name and requested permissions, then click **Accept**. The prompt requests permission to send mail and maintain access between sessions.
 
 ![Microsoft consent prompt for FluentSMTP Docs showing Send mail as you and Maintain access permissions](/images/microsoft-oauth-consent.png)
 

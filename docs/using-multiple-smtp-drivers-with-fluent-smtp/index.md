@@ -37,4 +37,4 @@ If Fluent Forms, FluentCRM, or Fluent Support lets you set a From address, pick 
 
 ## Fallback is not a second opinion on spam
 
-Fallback runs when Default's send **fails** (API error, auth, timeout). It does not retry because a message landed in spam. Fix SPF/DKIM/DMARC on the domain, or use a provider that is allowed to send as that domain.
+Fallback runs when Default's send **fails** (API error, auth, timeout). If the Fallback fails too, [Retry Failed Emails](/automatic-retry-failed-emails/) can try both once more after 5 minutes. It does not retry because a message landed in spam. Fix SPF/DKIM/DMARC on the domain, or use a provider that is allowed to send as that domain.

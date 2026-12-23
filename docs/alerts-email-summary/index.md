@@ -5,7 +5,7 @@ description: Turn on FluentSMTP's summary email, set the recipient, and pick the
 
 # Email Summary
 
-The summary is a regular email about how much this site sent, and how much of it failed. It is not a failure alert. For failures as they happen, use Telegram, Slack, Discord, or Pushover.
+The summary is a regular email about how much this site sent, and how much of it failed. It is not a failure alert. For failures as they happen, use [Telegram](/email-sending-error-notification-telegram/), [Slack](/email-sending-error-notification-slack/), [Discord](/email-sending-error-notification-discord/), [Pushover](/email-sending-error-notification-pushover/), [Microsoft Teams](/email-sending-error-notification-teams/), or a [webhook](/email-sending-error-notification-webhook/).
 
 ## Turn it on
 

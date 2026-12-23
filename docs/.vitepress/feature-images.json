@@ -259,5 +259,32 @@
     "art": "A minimal outlined terminal window with a purple prompt and three short command lines, an envelope with a small check mark beside it.",
     "image": "/og/wp-cli-commands.jpg",
     "alt": "Fix email from the terminal. Test, check, and prune with wp fluent-smtp."
+  },
+  {
+    "slug": "email-sending-error-notification-teams",
+    "eyebrow": "MICROSOFT TEAMS ALERTS",
+    "title": "Email alerts,\nin Teams.",
+    "subtitle": "Send failure notices to your channel.",
+    "art": "A Teams-style window with a channel list and three messages, the middle one marked, an envelope bubble with an alert dot.",
+    "image": "/og/email-sending-error-notification-teams.jpg",
+    "alt": "Email alerts, in Teams. Send failure notices to your channel."
+  },
+  {
+    "slug": "email-sending-error-notification-webhook",
+    "eyebrow": "WEBHOOK ALERTS",
+    "title": "Email alerts,\nanywhere.",
+    "subtitle": "Send failures as JSON to any service.",
+    "art": "A small code card with JSON lines, connected by a thin line to three round nodes, an envelope bubble with an alert dot.",
+    "image": "/og/email-sending-error-notification-webhook.jpg",
+    "alt": "Email alerts, anywhere. Send failures as JSON to any service."
+  },
+  {
+    "slug": "automatic-retry-failed-emails",
+    "eyebrow": "AUTOMATIC RETRY",
+    "title": "Failed emails,\ntried again.",
+    "subtitle": "One more try after 5 minutes.",
+    "art": "An email log card with one failed row, a circular arrow around a clock, and an envelope with a check mark.",
+    "image": "/og/automatic-retry-failed-emails.jpg",
+    "alt": "Failed emails, tried again. One more try after 5 minutes."
   }
 ]

@@ -40,7 +40,7 @@ The screenshot uses `smtp.lab`; substitute the callback copied from your own sit
 
 ## FluentSMTP
 
-Leave **Store in Database** selected. Paste Client ID and Client Secret. Leave **Directory (tenant) ID** empty unless the app is single-tenant (then paste the tenant ID from Overview). Click **Authenticate with Office365**, approve, save. You can tick **Disable Encryption**, or switch to **Store in wp-config.php**. Both are optional. See [Where secrets are stored](/fluent-smtp-settings/#where-secrets-are-stored).
+Leave **Store in Database** selected. Paste Client ID and Client Secret. Leave **Directory (tenant) ID** empty unless the app is single-tenant (then paste the tenant ID from Overview). Click **Authenticate with Office365**, pick the mailbox you want to send from, approve, save. You can tick **Disable Encryption**, or switch to **Store in wp-config.php**. Both are optional. See [Where secrets are stored](/fluent-smtp-settings/#where-secrets-are-stored).
 
 After approval, copy **Your Access Code** from the callback window into FluentSMTP’s **Access Token** field and click **Save Connection Settings**. Reopen the saved connection and check that it says **Outlook / Office365 is connected**.
 
