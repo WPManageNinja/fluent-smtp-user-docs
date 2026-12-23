@@ -38,7 +38,9 @@ export default [
           { text: 'Telegram', link: '/email-sending-error-notification-telegram/' },
           { text: 'Slack', link: '/email-sending-error-notification-slack/' },
           { text: 'Discord', link: '/email-sending-error-notification-discord/' },
-          { text: 'Pushover', link: '/email-sending-error-notification-pushover/' }
+          { text: 'Pushover', link: '/email-sending-error-notification-pushover/' },
+          { text: 'Microsoft Teams', link: '/email-sending-error-notification-teams/' },
+          { text: 'Webhook', link: '/email-sending-error-notification-webhook/' }
         ]
       },
       {
@@ -54,6 +56,7 @@ export default [
         items: [
           { text: 'Multiple connections and routing', link: '/using-multiple-smtp-drivers-with-fluent-smtp/' },
           { text: 'Email logs', link: '/fluentsmtp-email-logs-feature/' },
+          { text: 'Retry failed emails', link: '/automatic-retry-failed-emails/' },
           { text: 'WP-CLI commands', link: '/wp-cli-commands/' }
         ]
       }

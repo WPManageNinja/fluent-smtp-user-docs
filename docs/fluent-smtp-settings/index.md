@@ -7,7 +7,7 @@ description: General Settings, connection rows, Default, Fallback, logging, simu
 
 Open **Settings** in the FluentSMTP top bar. The page has two columns: **Active Email Connections** on the left, **General Settings** on the right.
 
-![Settings with one Amazon SES connection and General Settings](/images/settings.png)
+![Settings with two connections and General Settings](/images/settings.png)
 
 Save General Settings with **Save Settings**. Connection changes are saved on the Add/Edit Connection screen with **Save Connection Settings**.
 
@@ -24,6 +24,10 @@ If FluentCRM is active, **Exclude FluentCRM Emails** appears under this switch. 
 ### Delete Logs
 
 How long a logged email stays before FluentSMTP deletes it. Options run from 7 days to 2 years. Shorter is kinder to the database. Failed mail you still need to debug should be resent or exported before that window closes.
+
+### Retry Failed Emails
+
+Off by default. When an email fails, FluentSMTP sends it once more after 5 minutes. It does not retry when the provider may already have accepted the email, so nobody gets it twice. The failure alert waits for the retry. Details: [Retry Failed Emails Automatically](/automatic-retry-failed-emails/).
 
 ### Email Simulation
 
@@ -74,7 +78,7 @@ Leave **Store in Database** selected. That is the default. You paste the key (or
 The same form still lets you change that:
 
 1. **Store in Database**, encryption on (default). The field help text says the value is encrypted with your WordPress SALT keys before it is saved.
-2. **Store in Database**, with **Disable Encryption** ticked. The secret is stored as readable text. The checkbox is labeled not recommended. Use it only if a security plugin rotates SALT keys and the encrypted value keeps breaking.
+2. **Store in Database**, with **Disable Encryption** ticked. The secret is stored as readable text. The checkbox is labeled not recommended. If a security plugin rotates your SALT keys, use [keys of your own](#when-the-saved-password-stops-working) instead.
 3. **Store in wp-config.php**. The key fields disappear. The form shows the `define()` lines for that provider. Paste them into `wp-config.php` above `That's all, stop editing!`. Use this when you do not want the secret in the database at all.
 
 None of those extra steps are required. Pick **Store in Database**, leave encryption on, paste the key, save.
@@ -97,3 +101,32 @@ If you do choose wp-config, the form is the source of truth for the constant nam
 | Gmail | `FLUENTMAIL_GMAIL_CLIENT_ID`, `FLUENTMAIL_GMAIL_CLIENT_SECRET` |
 | Outlook | `FLUENTMAIL_OUTLOOK_CLIENT_ID`, `FLUENTMAIL_OUTLOOK_CLIENT_SECRET` |
 | Cloudflare | `FLUENTMAIL_CLOUDFLARE_API_KEY`, `FLUENTMAIL_CLOUDFLARE_ACCOUNT_ID` |
+
+### When the saved password stops working
+
+FluentSMTP reads the saved password or key with the SALT keys in `wp-config.php`. When those keys change, it cannot read it any more. That happens when a security plugin or your host changes the keys on a schedule, or when you move the site and create a new `wp-config.php`.
+
+The log of a failed email then says that the saved password or API key cannot be read. Enter it again in the connection and save.
+
+To keep it from happening again, give FluentSMTP keys of its own. Add these lines to `wp-config.php` above `That's all, stop editing!`, with your own long random values:
+
+```php
+define('FLUENTMAIL_ENCRYPT_KEY', 'your-own-long-random-value');
+define('FLUENTMAIL_ENCRYPT_SALT', 'another-long-random-value');
+```
+
+Passwords that FluentSMTP can still read keep working when you add these lines. Open each connection and save it, so its password is stored with the new values. Do not change the two values later.
+
+Since version 2.6.0, FluentSMTP keeps the unreadable value instead of erasing it. If you put the old keys back before you save a new password, the connection works again.
+
+## Who can open FluentSMTP
+
+On a single site, every administrator. On a multisite network, only super admins, since version 2.6.0. Whoever opens FluentSMTP can read the logged emails and choose the server that sends them, and a password reset email of a super admin can be one of those.
+
+If you trust the administrators of the single sites with that, add this to a file in `wp-content/mu-plugins`:
+
+```php
+add_filter('fluent_mail/manage_capability', function () {
+    return 'manage_options';
+});
+```

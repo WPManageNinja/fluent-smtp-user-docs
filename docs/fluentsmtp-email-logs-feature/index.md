@@ -31,6 +31,8 @@ Open the log. The red **Why it failed** line and the **Server Response** block a
 
 "Email address is not verified" on SES is sandbox, or a From that SES has not verified in that region. `401` from Mailgun is a bad key. Use that text, not a guess.
 
+With [Retry Failed Emails](/automatic-retry-failed-emails/) on, a failed email that waits for its retry shows **Will retry**. **Retry** on the row sends it at once and ends the automatic retry.
+
 Resend after you fix the cause (verify the domain, fix the key, leave sandbox). Resending the same broken config just writes another failed row.
 
 Logs older than **Delete Logs** on Settings are gone. If you need a longer history, raise that number before the window closes.

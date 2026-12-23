@@ -27,10 +27,10 @@ const categories = [
     ['Installation', 'installing-fluent-smtp'], ['Dashboard & test emails', 'introduction-to-fluent-smtp-dashboard'], ['Plugin settings', 'fluent-smtp-settings']
   ] },
   { title: 'Email logs & routing', text: 'See what was sent and manage delivery.', links: [
-    ['View and resend emails', 'fluentsmtp-email-logs-feature'], ['Multiple connections & routing', 'using-multiple-smtp-drivers-with-fluent-smtp'], ['Find your cPanel SMTP credentials', 'cpanel-smtp-credentials']
+    ['View and resend emails', 'fluentsmtp-email-logs-feature'], ['Retry failed emails', 'automatic-retry-failed-emails'], ['Multiple connections & routing', 'using-multiple-smtp-drivers-with-fluent-smtp'], ['Find your cPanel SMTP credentials', 'cpanel-smtp-credentials']
   ] },
   { title: 'Alerts & summaries', text: 'Keep up with delivery and sending errors.', links: [
-    ['Email summary', 'alerts-email-summary'], ['Telegram notifications', 'email-sending-error-notification-telegram'], ['Slack notifications', 'email-sending-error-notification-slack'], ['Discord notifications', 'email-sending-error-notification-discord'], ['Pushover notifications', 'email-sending-error-notification-pushover']
+    ['Email summary', 'alerts-email-summary'], ['Telegram notifications', 'email-sending-error-notification-telegram'], ['Slack notifications', 'email-sending-error-notification-slack'], ['Discord notifications', 'email-sending-error-notification-discord'], ['Pushover notifications', 'email-sending-error-notification-pushover'], ['Microsoft Teams notifications', 'email-sending-error-notification-teams'], ['Webhook notifications', 'email-sending-error-notification-webhook']
   ] }
 ]
 const doc = (slug: string) => withBase(`/${slug}/`)

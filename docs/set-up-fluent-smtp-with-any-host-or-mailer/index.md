@@ -50,7 +50,21 @@ Click **Save Connection Settings**. FluentSMTP tries the server. If it cannot co
 
 ## Common failures
 
-- **Connection timed out**: host or port blocked. Many hosts block outbound 25. Use 587 or 465.
+- **Connection timed out**: host or port blocked. Many hosts block outbound 25. Use 587 or 465. If your SMTP server is only slow, see [below](#a-slow-smtp-server).
 - **Authentication failed**: wrong password, or the host wants an app password.
 - **Could not connect to SSL**: encryption does not match the port.
 - Mail arrives as spam: this mailbox has no SPF/DKIM for the domain. Ask the host to publish them, or move to a transactional API.
+
+A failed SMTP email also shows a hint on what to check, on the test screen and in the [email log](/fluentsmtp-email-logs-feature/).
+
+## A slow SMTP server
+
+Since version 2.6.0, FluentSMTP gives up after 15 seconds without a connection, or 45 seconds without a greeting from the server. The Fallback connection then gets its turn before the page times out.
+
+If your server needs longer, set the seconds yourself, in a file in `wp-content/mu-plugins`:
+
+```php
+add_action('phpmailer_init', function ($phpmailer) {
+    $phpmailer->Timeout = 120;
+});
+```

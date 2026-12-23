@@ -23,7 +23,7 @@ const pages = collect(source).sort().map(file => {
   const body = content.split('\n').map(line => {
     if (/^\s*(```|~~~)/.test(line)) { fence = !fence; return line }
     if (fence) return line
-    if (/^:::\s*$/.test(line)) return ''
+    if (/^:::\s*(v-pre)?\s*$/.test(line)) return ''
     line = line.replace(/^:::\s+(\w+)\s*(.*)$/, (_, kind, title) => `> **${title || kind}:**`)
     return line.replace(/\]\(([^\s)]+)([^)]*)\)/g, (_, href, rest) => {
       if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(href)) return `](${href}${rest})`

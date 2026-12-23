@@ -28,4 +28,4 @@ The row then says **Connected**. Leave the switch on. You can **Disconnect** fro
 - Start the bot before you send the pin.
 - After **Continue**, finish the pin step. Reloading the WordPress page too early throws the pin away.
 
-Test it by sending a test to an address the provider will reject, or by reading the next real failure in Telegram. Do not use simulation for this: simulated mail is not a provider failure.
+Click **Send Test Message** on the same screen to test it. **Send Test Email** in the top bar does not work for this. An email that fails there sends no alert, because you see the error on the screen.
